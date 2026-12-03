@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tablero de Actividades Tutoriales | FI-UAEMéx</title>
+<title>Directorio de Formularios | Tutoría FI-UAEMéx</title>
 <style>
 :root {
     --verde: #006B45;
@@ -16,189 +16,297 @@
     --ambar: #c28b27;
     --ambar-osc: #6b4a0c;
     --ambar-bg: #fff9ed;
-    --exito-bg: #e7f4ee;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: Arial, Helvetica, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.6; }
+[hidden] { display: none !important; }
 
-header { background: var(--verde-oscuro); color: white; padding: 24px 20px; text-align: center; }
-.header-content { max-width: 900px; margin: auto; }
+.demo-banner { background: #fff3cd; border-bottom: 3px solid #ffc107; color: #664d03; padding: 12px 20px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.demo-banner code { background: #fff; padding: 2px 7px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; font-size: 12px; border: 1px solid #ffe08a; }
+
+header { background: var(--verde-oscuro); color: white; padding: 24px 20px; }
+.header-content { max-width: 1050px; margin: auto; }
+.header-flex { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
 .institucion { font-size: 12px; letter-spacing: 1px; opacity: .85; margin-bottom: 6px; }
 header h1 { font-size: 25px; margin-bottom: 4px; }
 header p { font-size: 14px; opacity: .9; }
 
-main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+.btn-acceso { background: rgba(255,255,255,0.10); color: white; border: 1.5px solid rgba(255,255,255,0.55); padding: 11px 20px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.btn-acceso:hover { background: white; color: var(--verde-oscuro); border-color: white; }
+.btn-acceso:focus-visible { outline: 3px solid #e0a52f; outline-offset: 2px; }
 
-/* AVISO TEAMS */
-.aviso-teams { background-color: #e3f2fd; border-left: 5px solid #0078d4; color: #004578; padding: 16px 20px; border-radius: 8px; margin-bottom: 25px; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 15px; }
-.aviso-teams .icono { font-size: 28px; }
-.aviso-teams strong { color: #0078d4; font-size: 15px; }
+main { max-width: 1050px; margin: 32px auto; padding: 0 20px; }
+.introduccion { margin-bottom: 22px; }
+.introduccion h2 { font-size: 23px; margin-bottom: 8px; }
+.introduccion p { color: var(--gris); font-size: 15px; }
+.aviso { background: #edf5f0; border-left: 4px solid var(--verde); padding: 17px; margin-bottom: 26px; border-radius: 5px; font-size: 14px; }
 
-/* CONTROLES GLOBALES */
-.controles-globales { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
-.controles-izq { display: flex; gap: 10px; }
-.btn-control { background: white; color: var(--verde-oscuro); border: 1px solid var(--borde); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
-.btn-control:hover { background: #edf5f0; border-color: var(--verde); }
-.btn-peligro { color: #b71c1c; border-color: #ffcdd2; }
-.btn-peligro:hover { background: #ffebee; border-color: #d32f2f; }
+.formularios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.formulario { background: var(--blanco); border: 1px solid var(--borde); border-radius: 9px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 195px; transition: box-shadow .2s, transform .2s; }
+.formulario:hover { box-shadow: 0 4px 14px rgba(0,0,0,.06); transform: translateY(-2px); }
+.numero { color: var(--verde); font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+.formulario h3 { font-size: 17px; margin-bottom: 7px; }
+.formulario p { color: var(--gris); font-size: 14px; margin-bottom: 17px; }
+.plataforma { color: var(--gris); font-size: 11px; margin-bottom: 12px; }
+.tag-itinerante { display: inline-block; background: var(--ambar-bg); color: var(--ambar-osc); border: 1px solid #ead49b; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
 
-/* BARRA DE PROGRESO GLOBAL */
-.barra-progreso-wrapper { background: white; border-radius: 10px; padding: 20px; margin-bottom: 25px; border: 1px solid var(--borde); box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-.progreso-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.progreso-titulo { font-weight: bold; color: var(--verde-oscuro); }
-.progreso-texto { font-size: 14px; font-weight: bold; }
-.barra { height: 12px; background: #e1e8e3; border-radius: 6px; overflow: hidden; }
-.barra-relleno { height: 100%; background: var(--verde); width: 0%; transition: width 0.4s ease, background 0.4s ease; }
+.boton { display: inline-block; text-align: center; text-decoration: none; background: var(--verde); color: white; padding: 11px 15px; border-radius: 5px; font-size: 14px; font-weight: bold; transition: .2s; border: 0; cursor: pointer; font-family: inherit; }
+.boton:hover { background: var(--verde-oscuro); }
+.boton:focus-visible { outline: 3px solid #e0a52f; outline-offset: 2px; }
+.boton:disabled { opacity: .6; cursor: wait; }
+.boton-secundario { background: #4a5a52; }
+.boton-secundario:hover { background: #364640; }
 
-/* =========================================
-   NIVEL 1: TARJETAS DE ACTIVIDADES
-   ========================================= */
-.lista-tareas { display: grid; gap: 25px; }
-.tarjeta-actividad { background: white; border: 2px solid #c0d0c8; border-radius: 12px; overflow: hidden; transition: all .3s; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-.tarjeta-actividad.completada { border-color: #80c0a0; background: #f9fdfa; }
+.pasos { margin-top: 32px; background: white; border: 1px solid var(--borde); border-radius: 9px; padding: 22px; }
+.pasos h3 { margin-bottom: 12px; }
+.pasos ol { padding-left: 22px; color: var(--gris); font-size: 14px; }
+.pasos li { margin-bottom: 6px; }
 
-.actividad-header { padding: 20px; display: flex; align-items: flex-start; gap: 15px; cursor: pointer; user-select: none; background: #edf5f0; transition: background 0.2s; border-bottom: 2px solid #c0d0c8; }
-.actividad-header:hover { background: #e2efe8; }
-.tarjeta-actividad.expandida .actividad-header { border-bottom: 2px solid var(--verde); }
+.panel-login { max-width: 440px; margin: 40px auto; background: white; border: 1px solid var(--borde); border-top: 5px solid var(--verde); border-radius: 10px; padding: 30px; box-shadow: 0 4px 16px rgba(0,0,0,.04); }
+.badge-tutor { display: inline-block; background: #edf5f0; color: var(--verde-oscuro); font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.panel-login h2 { font-size: 22px; margin-bottom: 6px; }
+.panel-login > p { color: var(--gris); font-size: 14px; margin-bottom: 20px; }
+#formRFC { display: flex; flex-direction: column; gap: 8px; }
+#formRFC label { font-size: 13px; font-weight: bold; }
+#formRFC input { width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid #b8c4bd; border-radius: 6px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; font-family: inherit; }
+#formRFC input:focus { outline: 3px solid #b7e3d3; border-color: var(--verde); }
+#formRFC .boton { margin-top: 6px; }
 
-.check-maestro { width: 28px; height: 28px; border: 2px solid var(--gris); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; flex-shrink: 0; transition: all 0.2s; margin-top: 2px; cursor: pointer; background: white;}
-.tarjeta-actividad.completada .check-maestro { background: var(--verde); border-color: var(--verde); }
+.mensaje-tutor { display: none; padding: 12px 14px; border-radius: 6px; margin-top: 14px; font-size: 14px; }
+.mensaje-tutor.error { display: block; background: #fdecec; border: 1px solid #e7b6b6; color: #6b1a1a; }
+.mensaje-tutor.info  { display: block; background: #fff7e5; border: 1px solid #ead49b; color: #5a4210; }
+.mensaje-tutor.exito { display: block; background: #e7f4ee; border: 1px solid #b7e3d3; color: var(--verde-oscuro); }
 
-.actividad-info { flex-grow: 1; }
-.actividad-titulo { font-size: 19px; font-weight: 800; color: var(--verde-oscuro); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.actividad-fecha { font-size: 12px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 3px 10px; border-radius: 999px; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.actividad-fecha::before { content: "📅"; font-size: 11px; }
-.actividad-desc { font-size: 14px; color: var(--texto); word-break: break-word; }
-.flecha-expandir { color: var(--verde-oscuro); font-size: 20px; transition: transform 0.3s; margin-left: 10px; }
-.tarjeta-actividad.expandida .flecha-expandir { transform: rotate(180deg); }
+.demo-hint { background: #fff9ed; border: 1px dashed #c28b27; color: #5a4210; padding: 11px 14px; border-radius: 6px; font-size: 13px; margin-top: 16px; line-height: 1.5; }
+.demo-hint strong { display: block; margin-bottom: 4px; }
+.demo-hint code { background: #fff; padding: 1px 7px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; font-size: 12px; border: 1px solid #ffe08a; margin: 0 2px; }
 
-/* CONTENIDO INTERNO */
-.actividad-contenido { display: none; padding: 20px; background: #fcfdfc; }
-.tarjeta-actividad.expandida .actividad-contenido { display: block; animation: fadeIn 0.3s; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.panel-tutor { background: white; border: 1px solid var(--borde); border-radius: 10px; padding: 26px; }
+.panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.panel-header h2 { font-size: 22px; margin-bottom: 4px; }
+#tutorInfo { color: var(--gris); font-size: 14px; }
 
-/* =========================================
-   NIVEL 2: PASOS GRANDES
-   ========================================= */
-.lista-subpasos { display: grid; gap: 15px; margin-bottom: 20px; }
-.subpaso-item { border: 1px solid #c0d0c8; border-radius: 8px; padding: 15px; transition: all .2s; background: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
-.subpaso-item.hecho { background: #f0f9f4; border-color: #a0d0b0; }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.filtro { background: white; border: 2px solid var(--borde); border-radius: 10px; padding: 16px 16px 14px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 3px; position: relative; transition: all .2s; font-family: inherit; color: var(--texto); min-height: 88px; }
+.filtro:hover { border-color: var(--verde); }
+.filtro:focus-visible { outline: 3px solid #b7e3d3; outline-offset: 2px; }
+.filtro.activo { border-color: var(--verde); background: #edf5f0; box-shadow: 0 0 0 3px rgba(0,107,69,0.12); }
+.filtro-titulo { font-size: 15px; font-weight: bold; padding-right: 44px; }
+.filtro-sub { font-size: 12px; color: var(--gris); }
+.filtro-count { position: absolute; top: 14px; right: 16px; font-size: 22px; font-weight: bold; color: var(--verde-oscuro); line-height: 1; }
+.filtro[data-filtro="pendiente"].activo { border-color: var(--ambar); background: var(--ambar-bg); box-shadow: 0 0 0 3px rgba(194,139,39,0.16); }
+.filtro[data-filtro="pendiente"] .filtro-count { color: var(--ambar-osc); }
+.filtro[data-filtro="pendiente"].activo .filtro-titulo { color: var(--ambar-osc); }
 
-.subpaso-header { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none; }
-.check-subpaso { width: 22px; height: 22px; border: 2px solid var(--gris); border-radius: 4px; display: flex; align-items: center; justify-content: center; background: white; color: white; font-weight: bold; font-size: 14px; flex-shrink: 0; cursor: pointer; transition: all 0.2s; margin-top: 2px;}
-.subpaso-item.hecho .check-subpaso { background: var(--verde); border-color: var(--verde); }
-.subpaso-texto { font-weight: bold; font-size: 15px; flex-grow: 1; color: #111; }
-.subpaso-item.hecho .subpaso-texto { color: var(--gris); text-decoration: line-through; }
+.filtro-info { font-size: 13px; color: var(--gris); margin-bottom: 10px; font-style: italic; }
 
-/* =========================================
-   NIVEL 3: MICRO-PASOS (ESCALONADOS)
-   ========================================= */
-.micro-pasos { margin-top: 15px; margin-left: 12px; border-left: 3px solid #a0c0b0; padding-left: 15px; background: transparent; }
-.micro-pasos summary { cursor: pointer; color: var(--verde-oscuro); font-weight: bold; font-size: 13px; margin-bottom: 10px; outline: none; user-select: none; display: inline-block;}
-.micro-pasos summary:hover { text-decoration: underline; }
+.tabla-wrapper { overflow-x: auto; border: 1px solid var(--borde); border-radius: 8px; }
+.tabla-tutorados { width: 100%; border-collapse: collapse; font-size: 14px; background: white; }
+.tabla-tutorados thead th { background: #f7faf8; text-align: left; padding: 12px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gris); border-bottom: 1px solid var(--borde); white-space: nowrap; font-weight: 700; }
+.tabla-tutorados tbody td { padding: 14px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.tabla-tutorados tbody tr:last-child td { border-bottom: 0; }
+.tabla-tutorados tbody tr:hover { background: #fafcfb; }
+.tabla-tutorados tbody tr.completo td { background: #f6fbf8; }
+.tabla-tutorados tbody tr.completo:hover td { background: #edf7f1; }
 
-.lista-micros { display: flex; flex-direction: column; gap: 8px; }
-.micro-item { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13.5px; color: #444; transition: opacity 0.2s; user-select: none; background: #f9fbfa; padding: 10px 12px; border: 1px solid #e0e8e3; border-radius: 6px;}
-.micro-item:hover { background: #f0f4f2; }
-.check-micro { width: 16px; height: 16px; border: 2px solid #b0c0b8; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: white; color: white; font-size: 10px; flex-shrink: 0; margin-top: 2px; transition: all 0.2s;}
-.micro-item.hecho .check-micro { background: #5a9e7a; border-color: #5a9e7a; }
-.micro-item.hecho .texto-micro { text-decoration: line-through; color: #888; }
+.celda-nombre { font-weight: 600; }
+.prog { display: flex; flex-direction: column; gap: 4px; min-width: 95px; }
+.prog-txt { font-size: 12px; font-weight: bold; color: var(--verde-oscuro); }
+.prog-txt.completo { color: #0a7d2e; }
+.barra { height: 6px; background: #e1e8e3; border-radius: 3px; overflow: hidden; width: 100%; }
+.barra-relleno { height: 100%; background: var(--verde); transition: width .3s; }
+.barra-relleno.completo { background: #0a9b3a; }
 
-/* TOOLTIPS ACTUALIZADOS */
-.tooltip-texto { position: relative; cursor: help; border-bottom: 2px dotted var(--verde); color: var(--verde-oscuro); font-weight: bold; display: inline-block; }
-.tooltip-texto::after { content: attr(data-tooltip); position: absolute; bottom: 140%; left: 50%; transform: translateX(-50%); background-color: #26332d; color: white; padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: normal; line-height: 1.5; width: max-content; max-width: 260px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; z-index: 1000; pointer-events: none; white-space: normal; word-wrap: break-word;}
-.tooltip-texto::before { content: ""; position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); border-width: 6px; border-style: solid; border-color: #26332d transparent transparent transparent; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; z-index: 1000; pointer-events: none;}
-.tooltip-texto:hover::after, .tooltip-texto:hover::before { opacity: 1; visibility: visible; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 10px; padding: 3px 8px; border-radius: 999px; background: #f0f0f0; color: #777; border: 1px solid #e0e0e0; white-space: nowrap; font-weight: 600; }
+.chip.hecho { background: #e7f4ee; color: var(--verde-oscuro); border-color: #b7e3d3; }
+.chip.hecho::before { content: "✓ "; }
+.chip.pendiente::before { content: "· "; }
+.chip.itinerante { border-style: dashed; }
 
-/* Clase para que el tooltip se abra hacia la izquierda */
-.tooltip-texto.tooltip-izq::after { left: auto; right: 0; transform: none; }
-.tooltip-texto.tooltip-izq::before { left: auto; right: 10px; transform: none; }
+.sin-resultados { text-align: center; color: var(--gris); padding: 24px 14px; font-size: 14px; background: #fafcfb; border-radius: 8px; border: 1px dashed var(--borde); margin-top: 12px; }
 
-/* RECUADROS DE NOTA Y BOTONES */
-.nota-blanca { background: #fff; border: 1px solid #dcdcdc; padding: 12px; border-radius: 6px; font-size: 13px; margin-top: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); border-left: 4px solid var(--verde); line-height: 1.5; word-break: break-word; color: #333;}
-.recurso-bloque { background: #f8f9fa; border: 1px solid #e9ecef; padding: 12px; border-radius: 6px; font-size: 13px; margin-top: 10px; }
-.btn-copiar { background: #4a5a52; color: white; border: none; padding: 8px 14px; border-radius: 4px; font-size: 13px; cursor: pointer; margin-top: 8px; font-weight: bold; transition: 0.2s;}
-.btn-copiar:hover { background: #364640; }
-.btn-copiar.copiado { background: #0a9b3a; }
-.caja-copiar { background: #fff; border: 1px dashed #b8c4bd; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; margin-top: 8px; white-space: pre-wrap; max-height: 150px; overflow-y: auto; word-break: break-all;}
+.informe-section { background: white; border: 1px solid var(--borde); border-top: 4px solid var(--verde); border-radius: 10px; padding: 24px; margin-top: 20px; }
+.informe-section h3 { font-size: 19px; margin-bottom: 8px; color: var(--verde-oscuro); }
+.informe-desc { color: var(--gris); font-size: 14px; margin-bottom: 16px; }
 
-/* ACORDEÓN CORREGIDO */
-details.acordeon-desc { border: 1px solid #dcdcdc; border-radius: 6px; background: white; margin-bottom: 8px; }
-details.acordeon-desc summary { background: #f4f6f9; padding: 10px 12px; font-weight: bold; color: var(--verde-oscuro); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; border-radius: 6px 6px 0 0;}
+.instrucciones-informe { background: #edf5f0; border-left: 4px solid var(--verde); padding: 14px 18px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.instrucciones-informe strong { display: block; margin-bottom: 8px; color: var(--verde-oscuro); }
+.instrucciones-informe ol { padding-left: 20px; color: var(--texto); }
+.instrucciones-informe li { margin-bottom: 6px; }
 
-/* REPORTE FINAL */
-.reporte-section { margin-top: 40px; background: white; border: 1px solid var(--borde); border-radius: 10px; padding: 25px; border-top: 4px solid var(--verde); text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-.boton-grande { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--verde-oscuro); color: white; border: none; padding: 14px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: .2s; width: 100%; max-width: 400px; }
-.boton-grande:hover { background: #003626; }
-.mensaje-estado { padding: 12px; border-radius: 6px; font-size: 14px; margin-top: 15px; display: none; font-weight: bold;}
-.mensaje-estado.exito { display: block; background: #e7f4ee; color: var(--verde-oscuro); border: 1px solid #b7e3d3; }
+.informe-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.informe-acciones .boton { flex: 0 0 auto; }
 
-/* AVISO FLOTANTE GUARDADO */
-#toast-guardado { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #26332d; color: white; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 8px; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-#toast-guardado.mostrar { opacity: 1; visibility: visible; bottom: 30px; }
+.lista-mensajes { display: grid; gap: 12px; margin-top: 14px; }
+.mensaje-card { border: 1px solid var(--borde); border-radius: 8px; padding: 14px 16px; background: #fcfdfc; }
+.mensaje-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
+.mensaje-header .meta { color: var(--gris); font-size: 12px; }
+.mensaje-texto { background: white; border: 1px solid var(--borde); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--texto); margin-bottom: 10px; white-space: pre-wrap; word-wrap: break-word; }
+.boton-mini { background: var(--verde); color: white; border: 0; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; font-family: inherit; transition: .2s; }
+.boton-mini:hover { background: var(--verde-oscuro); }
+.boton-mini.copiado { background: #0a9b3a; }
 
-#aviso-actualizacion { position: fixed; bottom: 20px; right: 20px; background: #e0a800; color: #000; padding: 15px 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; font-weight: bold; text-align: center; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 350px; }
-#aviso-actualizacion button { background: #004d32; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.h4-informe { font-size: 14px; margin-top: 18px; margin-bottom: 8px; color: var(--verde-oscuro); }
 
 footer { text-align: center; padding: 24px 15px; color: var(--gris); font-size: 12px; margin-top: 35px; border-top: 1px solid var(--borde); }
 
-@media (max-width: 600px) {
-    .actividad-header { padding: 15px; }
-    .actividad-contenido { padding: 15px; }
-    .subpaso-item { padding: 12px; }
-    .micro-pasos { margin-left: 5px; padding-left: 10px; }
-    .controles-globales { flex-direction: column; align-items: stretch; }
-    .controles-izq { justify-content: space-between; }
-    .tooltip-texto::after { max-width: 150px; }
+@media (max-width: 720px) {
+    header h1 { font-size: 21px; }
+    .formularios { grid-template-columns: 1fr; }
+    main { margin-top: 22px; }
+    .filtros { grid-template-columns: 1fr; }
+    .panel-tutor, .informe-section { padding: 18px; }
+    .tabla-tutorados thead { display: none; }
+    .tabla-tutorados, .tabla-tutorados tbody, .tabla-tutorados tr, .tabla-tutorados td { display: block; width: 100%; }
+    .tabla-tutorados tbody tr { border-bottom: 1px solid var(--borde); padding: 12px 14px; }
+    .tabla-tutorados tbody tr:nth-child(even) { background: #fafcfb; }
+    .tabla-tutorados tbody tr:hover { background: #fafcfb; }
+    .tabla-tutorados tbody tr.completo { background: #f6fbf8; }
+    .tabla-tutorados tbody td { padding: 5px 0; border: 0; }
+    .tabla-tutorados tbody td::before { content: attr(data-label); display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gris); margin-bottom: 3px; font-weight: 700; }
+}
+@media (max-width: 500px) {
+    .btn-acceso { width: 100%; justify-content: center; }
+    .header-flex { flex-direction: column; align-items: stretch; }
 }
 </style>
 </head>
 <body>
 
+<div id="demoBanner" class="demo-banner" hidden>
+    🧪 <strong>MODO DEMO ACTIVO</strong> — RFCs: <code>TUT-01</code> <code>TUT-02</code> <code>TUT-03</code> · Correo de prueba: <code>tutoria_fi@uaemex.mx</code>
+</div>
+
 <header>
     <div class="header-content">
-        <div class="institucion">UNIVERSIDAD AUTÓNOMA DEL ESTADO DE MÉXICO · FACULTAD DE INGENIERÍA</div>
-        <h1>Tablero de Actividades Tutoriales</h1>
-        <p>Cierre de semestre 2026B</p>
+        <div class="header-flex">
+            <div>
+                <div class="institucion">UNIVERSIDAD AUTÓNOMA DEL ESTADO DE MÉXICO</div>
+                <h1>Facultad de Ingeniería</h1>
+                <p>Coordinación de Tutoría Académica</p>
+            </div>
+            <button class="btn-acceso" id="btnAbrirAcceso" type="button">
+                <span aria-hidden="true">🔒</span> Acceso tutores
+            </button>
+        </div>
     </div>
 </header>
 
 <main>
-    <div class="aviso-teams">
-        <div class="icono">💬</div>
-        <div>
-            <strong>¡Atención importante!</strong><br>
-            Se le recuerda revisar constantemente su chat de MS Teams. Las personas tutoradas están enviando mensajes por este medio en todo momento y para diferentes actividades. Es fundamental brindar seguimiento oportuno a través de esta plataforma.
-        </div>
-    </div>
 
-    <div class="controles-globales">
-        <div class="controles-izq">
-            <button class="btn-control" onclick="toggleTodo(true)">⬇️ Expandir todo</button>
-            <button class="btn-control" onclick="toggleTodo(false)">⬆️ Contraer todo</button>
+    <section id="viewPublico">
+        <div class="introduccion">
+            <h2>Directorio de Formularios de Tutoría</h2>
+            <p>Periodo escolar 2026B. Consulta y completa los formularios correspondientes a las actividades de tutoría académica.</p>
         </div>
-        <button class="btn-control btn-peligro" onclick="borrarProgreso()">🗑️ Reiniciar mis avances</button>
-    </div>
-
-    <div class="barra-progreso-wrapper">
-        <div class="progreso-header">
-            <span class="progreso-titulo">Avance Global de Actividades</span>
-            <span class="progreso-texto" id="txtProgreso">0 de 7 completadas</span>
+        <div class="aviso">
+            <strong>Indicaciones importantes</strong><br>
+            Selecciona cada formulario para acceder a él. Proporciona correctamente la información solicitada; al final deberás enviar un mensaje a su tutor o tutora. En el formulario se mostrará el enlace de contacto con el tutor o tutora. Una vez concluido cada formulario, envía tus respuestas y notifica a su tutor o tutora que has realizado la actividad.
         </div>
-        <div class="barra">
-            <div class="barra-relleno" id="barraRelleno"></div>
+        <div class="formularios" id="listaFormularios"></div>
+        <section class="pasos">
+            <h3>¿Qué debe hacer el estudiante?</h3>
+            <ol>
+                <li>Consultar los formularios disponibles.</li>
+                <li>Abrir cada formulario mediante el botón correspondiente.</li>
+                <li>Completar la información solicitada.</li>
+                <li>Identificar a tu tutor o tutora para enviarle una notificación.</li>
+                <li>Enviar tus respuestas.</li>
+                <li>Notificar a tu tutor o tutora que concluyó la actividad.</li>
+            </ol>
+        </section>
+    </section>
+
+    <section id="viewLogin" hidden>
+        <div class="panel-login">
+            <span class="badge-tutor">PARA TUTORES</span>
+            <h2>Acceso para tutores</h2>
+            <p>Ingrese su RFC para consultar el avance de sus personas tutoradas en los formularios de tutoría.</p>
+            <form id="formRFC" autocomplete="off" novalidate>
+                <label for="rfcTutor">RFC del tutor</label>
+                <input id="rfcTutor" name="rfcTutor" type="text" maxlength="13" spellcheck="false" autocapitalize="characters" placeholder="Ejemplo: AAAA000101XXX" required>
+                <button class="boton" type="submit" id="btnConsultarRFC">Consultar avance</button>
+                <button class="boton boton-secundario" type="button" id="btnCancelarLogin">Cancelar</button>
+            </form>
+            <div class="demo-hint" id="demoHint" hidden>
+                <strong>🧪 RFCs de prueba disponibles</strong>
+                <code>TUT-01</code> <code>TUT-02</code> <code>TUT-03</code>
+                <br>Todos usan el correo <code>tutoria_fi@uaemex.mx</code>.
+            </div>
+            <div id="msgLogin" class="mensaje-tutor" role="status" aria-live="polite"></div>
         </div>
-    </div>
+    </section>
 
-    <div class="lista-tareas" id="contenedorTareas"></div>
+    <section id="viewPanel" hidden>
+        <div class="panel-tutor">
+            <div class="panel-header">
+                <div>
+                    <span class="badge-tutor">PANEL DEL TUTOR</span>
+                    <h2>Tus tutorados</h2>
+                    <p id="tutorInfo"></p>
+                </div>
+                <button class="boton boton-secundario" type="button" id="btnCerrarPanel">Salir</button>
+            </div>
 
-    <div class="reporte-section">
-        <h3>📋 Copiar reporte de avance</h3>
-        <p style="color: var(--gris); font-size: 14px; margin-bottom: 15px;">Al terminar de revisar, copie el resumen de sus actividades pendientes para guardarlo en su equipo o enviarlo.</p>
-        <button class="boton-grande" onclick="generarReporte()">📋 Copiar reporte al portapapeles</button>
-        <div id="msgReporte" class="mensaje-estado"></div>
-    </div>
+            <div class="filtros" role="group" aria-label="Filtrar tutorados por estado">
+                <button class="filtro" type="button" data-filtro="cumplido" aria-pressed="false">
+                    <span class="filtro-titulo">Han cumplido</span>
+                    <span class="filtro-sub">Todos los formularios completados</span>
+                    <span class="filtro-count" id="countCumplido">0</span>
+                </button>
+                <button class="filtro" type="button" data-filtro="pendiente" aria-pressed="false">
+                    <span class="filtro-titulo">No han contestado</span>
+                    <span class="filtro-sub">Con al menos uno pendiente</span>
+                    <span class="filtro-count" id="countPendiente">0</span>
+                </button>
+            </div>
+
+            <p class="filtro-info" id="filtroInfo"></p>
+
+            <div class="tabla-wrapper">
+                <table class="tabla-tutorados">
+                    <thead>
+                        <tr>
+                            <th>Nombre del tutorado</th>
+                            <th>Progreso</th>
+                            <th>Formularios</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaBody"></tbody>
+                </table>
+            </div>
+            <p class="sin-resultados" id="sinResultados" hidden>No hay tutorados en esta categoría.</p>
+        </div>
+
+        <section class="informe-section" id="informeSection" aria-labelledby="tituloInforme">
+            <h3 id="tituloInforme">📤 Contactar a sus tutorados por Microsoft Teams</h3>
+            <p class="informe-desc">A continuación encontrará los mensajes individuales listos para copiar y pegar en el chat de cada persona tutorada en Microsoft Teams. Todos los mensajes se encuentran disponibles en esta página; no es necesario abrir ninguna ventana adicional.</p>
+
+            <div class="instrucciones-informe">
+                <strong>Procedimiento a seguir:</strong>
+                <ol>
+                    <li>Presione el botón <strong>«Abrir chat personal de Teams»</strong>Se abrirá su chat personal de Microsoft Teams en una nueva pestaña. Puede utilizarlo como espacio de trabajo para tener a la mano las indicaciones.</li>
+                    <li>Regrese a esta página y localice en la lista de abajo el mensaje de la persona tutorada a quien desea contactar.</li>
+                    <li>Presione <strong>«Copiar mensaje»</strong> para copiarlo al portapapeles.</li>
+                    <li>En Microsoft Teams, busque a la persona tutorada por su nombre, abra su chat y pegue el mensaje con <code>Ctrl+V</code> (Windows) o <code>Cmd+V</code> (Mac). Envíelo.</li>
+                    <li>Repita el procedimiento para cada persona tutorada con formularios pendientes.</li>
+                </ol>
+            </div>
+
+            <div class="informe-acciones">
+                <a class="boton" id="btnAbrirTeams" href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">
+                    💬 Abrir chat personal de Teams
+                </a>
+            </div>
+
+            <div id="msgInforme" class="mensaje-tutor" role="status" aria-live="polite"></div>
+
+            <div id="contenidoInforme"></div>
+        </section>
+    </section>
+
 </main>
 
 <footer>
@@ -207,801 +315,515 @@ footer { text-align: center; padding: 24px 15px; color: var(--gris); font-size: 
     Periodo escolar 2026B
 </footer>
 
-<div id="toast-guardado">✓ Progreso guardado en este navegador</div>
-
 <script>
-const actividades = [
+/* ============================================================
+   FORMULARIOS ESTABLES (7) — No modificar
+   ============================================================ */
+const FORMULARIOS_PUBLICOS_ESTABLES = [
+    { nombre: "Formulario 01", titulo: "Canales del Aprendizaje", descripcion: "Identificación de los canales de aprendizaje.", plataforma: "Google Forms", enlace: "https://forms.gle/9ZqJyrF2NcAT9rMo8" },
+    { nombre: "Formulario 02", titulo: "Estilos de Aprendizaje", descripcion: "Identificación de preferencias y estilos de aprendizaje.", plataforma: "Google Forms", enlace: "https://forms.gle/7eECphSgV3GqNFReA" },
+    { nombre: "Formulario 03", titulo: "Inventario de Felder", descripcion: "Identificación de preferencias de aprendizaje mediante el inventario de Felder.", plataforma: "Google Forms", enlace: "https://forms.gle/vBDqdVmSyCaKY4Hp9" },
+    { nombre: "Formulario 04", titulo: "Técnicas y Hábitos de Estudio", descripcion: "Identificación de técnicas, hábitos y estrategias de estudio.", plataforma: "Google Forms", enlace: "https://forms.gle/YK3n65DWJvXnujNEA" },
+    { nombre: "Formulario 05", titulo: "DASS 21", descripcion: "Instrumento de evaluación mediante escala DASS 21.", plataforma: "Microsoft Forms", enlace: "https://forms.office.com/r/qyy19pwrCv" },
+    { nombre: "Formulario 06", titulo: "Escala AFA-R", descripcion: "Instrumento de evaluación de autoconcepto.", plataforma: "Microsoft Forms", enlace: "https://forms.office.com/r/mZSjtBU2D5" },
+    { nombre: "Formulario 07", titulo: "Inventario de Autoeficacia Académica", descripcion: "Identificación de percepciones de autoeficacia en el ámbito académico.", plataforma: "Microsoft Forms", enlace: "https://forms.office.com/r/cFV8kcH1XF" }
+];
+
+/* ============================================================
+   FORMULARIOS ITINERANTES — Agregar, quitar o modificar aquí.
+   ============================================================ */
+const FORMULARIOS_PUBLICOS_ITINERANTES = [
     {
-        id: "act_1",
-        titulo: "Act. 1: Agenda en SiTAA v2",
-        fecha: "hasta el 27 de noviembre",
-        descripcion: "Agendar las 11 actividades virtuales y seleccionar a todos sus tutorados.",
-        pasos: [
-            {
-                id: "p1_1",
-                texto: "Ingrese al SITAA V2 con sus credenciales institucionales.",
-                hecho: false,
-                micros: [
-                    { id: "m1_1_1", texto: "Abra el enlace de SITAA V2.", hecho: false }
-                ],
-                links: ["https://sitav2.uaemex.mx/login"]
-            },
-            {
-                id: "p1_2",
-                texto: "Registre sus horarios de atención tutorial en el apartado correspondiente.",
-                hecho: false,
-                micros: [
-                    { id: "m1_2_1", texto: "En el menú de la izquierda, dé clic en Perfil.", hecho: false, tooltip: "Es el ícono con la silueta de una persona." },
-                    { id: "m1_2_2", texto: "Busque la opción Registro de horario para tutorías.", hecho: false },
-                    { id: "m1_2_3", texto: "Llene las tarjetas con sus horarios de este semestre y guarde los cambios.", hecho: false }
-                ]
-            },
-            {
-                id: "p1_3",
-                texto: "Ingrese al módulo de gestión de tutorías y seleccione 'Agendar'.",
-                hecho: false,
-                micros: [
-                    { id: "m1_3_1", texto: "En el menú, vaya a Gestión de Tutorías.", hecho: false },
-                    { id: "m1_3_2", texto: "Seleccione Lista de tutorías.", hecho: false },
-                    { id: "m1_3_3", texto: "Dé clic en el botón verde que dice Agendar.", hecho: false },
-                    { id: "m1_3_4", texto: "Seleccione el Programa Educativo correspondiente.", hecho: false }
-                ]
-            },
-            {
-                id: "p1_5",
-                texto: "Selecciona a todas y cada una de las persona tutoradas de la lista desplegable.",
-                hecho: false,
-                tooltipTexto: "(¿Cómo seleccionar?)",
-                tooltip: "Seleccione uno por uno a todos y todas las personas tutoradas que aparecen en el sistema. No omita ninguna.",
-                micros: []
-            },
-            {
-                id: "p1_6",
-                texto: "Seleccione el módulo de actividad: A distancia.",
-                hecho: false,
-                nota: "Para este periodo 2026B, es indispensable seleccionar <b>ÚNICAMENTE</b> la opción 'A distancia'. No seleccione la opción presencial.",
-                micros: []
-            },
-            {
-                id: "p1_7",
-                texto: "Seleccione la fecha y los horarios disponibles.",
-                hecho: false,
-                nota: "Solo puede seleccionar fechas futuras (desde el momento de su ingreso hasta el 11 de diciembre). Esto aplica exclusivamente para este periodo 2026B.",
-                micros: []
-            },
-            {
-                id: "p1_8",
-                texto: "Seleccione el factor y la actividad de acuerdo con el Plan de Trabajo registrado.",
-                hecho: false,
-                nota: "Elija los códigos ya acordados del Plan de Trabajo: <br><b>1.4.1.2, 1.4.1.3, 1.4.1.4, 1.4.2.1, 1.4.2.2, 1.4.3.1, 1.4.3.2, 1.4.3.3, 1.4.4.1, 1.4.4.2, 1.4.4.3.</b>",
-                micros: []
-            },
-            {
-                id: "p1_9",
-                texto: "Copie y pegue la descripción de 225 caracteres en el campo 'Descripción' de cada actividad.",
-                hecho: false,
-                nota: "Asegúrese de copiar el texto usando el botón <b>'Copiar texto'</b> que aparece dentro de cada código.",
-                micros: [],
-                descripciones: [
-                    { codigo: "1.4.1.2", texto: "1.4.1.2: Participa en la Jornada de Tutoría 2026B o realiza alguna de las actividades propuestas para fortalecer la organización del tiempo y el aprendizaje." },
-                    { codigo: "1.4.1.3", texto: "1.4.1.3: Consulta el planificador académico y utilízalo para reflexionar sobre tus hábitos de estudio: https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.1.4", texto: "1.4.1.4: Contesta el formulario de evidencia de tutoría académica, relacionado con la visualización de videos e infografías: https://forms.gle/aebuLf11KH5TK3Sa7" },
-                    { codigo: "1.4.2.1", texto: "1.4.2.1: Consulta el planificador académico y revisa tu organización del tiempo: https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.2.2", texto: "1.4.2.2: Elige alguna conferencia de la Jornada de Tutoría 2026B que contribuya a fortalecer tus habilidades de empleabilidad." },
-                    { codigo: "1.4.3.1", texto: "1.4.3.1: Responde los cuestionarios relacionados con estilo de aprendizaje y actitud ante el cambio." },
-                    { codigo: "1.4.3.2", texto: "1.4.3.2: Consulta el planificador académico y revisa tu propuesta de inscripción https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.3.3", texto: "1.4.3.3: Consulta el planificador académico y revisa tu propuesta de inscripción https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.4.1", texto: "1.4.4.1: Revisa tu condición académica: https://coordinaciontutoriaacademicafi.github.io/Consulta_Condicion_Academica_FIUAEMex/" },
-                    { codigo: "1.4.4.2", texto: "1.4.4.2: Participa en la Jornada de Tutoría 2026B o realiza alguna de las actividades propuestas para conocer la normatividad universitaria." },
-                    { codigo: "1.4.4.3", texto: "1.4.4.3: Participa en la Jornada de Tutoría 2026B o realiza alguna de las actividades propuestas para conocer áreas de apoyo institucional." }
-                ]
-            },
-            {
-                id: "p1_10",
-                texto: "Guarde y confirme la programación en el sistema.",
-                hecho: false,
-                nota: "Asegúrese de guardar los cambios en el <b>SITAA v2</b>.",
-                micros: []
-            },
-            {
-                id: "p1_11",
-                texto: "Haga clic en el botón 'Ver' de la actividad recién agendada.",
-                hecho: false,
-                nota: "Si no visualiza el botón 'Ver', asegúrese de haber agendado primero. El botón se encuentra al extremo derecho de la actividad agendada.",
-                micros: []
-            },
-            {
-                id: "p1_12",
-                texto: "Copie el siguiente enlace de OneDrive y péguelo en la ventana emergente.",
-                hecho: false,
-                micros: [
-                    { id: "m1_12_1", texto: "Copie el enlace de OneDrive con el botón de abajo.", hecho: false },
-                    { id: "m1_12_2", texto: "Pegue el enlace en el espacio en blanco de la ventana emergente.", hecho: false, tooltip: "Si la ventana no aparece, asegúrese de estar en la pantalla de la actividad y busque el campo para pegar el enlace." }
-                ],
-                copiar: { texto: "Copiar enlace de OneDrive", contenido: "https://alumnouaemex-my.sharepoint.com/:f:/g/personal/tutoria_fi_uaemex_mx/IgAqHY2HRAxCSqJPNyL73deQAVCQlw50yAm8WsDJTB5UcvI?e=cvhfJk&xsdata=MDV8MDJ8fDFlOWQzMGRhMDhjYTQ2NjVkYzEzMDhkZjRhNGE2ZTlhfGE5ZTE3ZjllOTBiZTQxZDA4NGViNmE0OGViZTlmZWMwfDB8MHw2MzkzMTEzNTU2NTM1Nzc3NDd8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pSaU16Y3lObVl4TnpSbVpEUTRPR0U1WWprek56ZG1Nak0wTlRFNE5UQmtRSFJvY21WaFpDNTJNaTl0WlhOellXZGxjeTh4TnprMU5UTTROell6TXpBNXxmMmQ3MzAwNjQ0MDk0OGYwZGMxMzA4ZGY0YTRhNmU5YXwzZjhjMWY1NzViMTM0MzdkOGY1NzBkYzI3OTY5YzdhOA%3D%3D&sdata=aG1wbW1QZkpTM2NBUGtpdXl0ZFFJWWZLSWJCSGJNRzA0Z0FxTFNSYVZoaz0%3D&ovuser=a9e17f9e-90be-41d0-84eb-6a48ebe9fec0%2Ctutoria_fi%40uaemex.mx" }
-            },
-            {
-                id: "p1_14",
-                texto: "Guarde los cambios.",
-                hecho: false,
-                micros: []
-            }
-        ]
+        nombre: "Formulario 08",
+        titulo: "Encuesta sobre Medios Institucionales",
+        descripcion: "Percepción y uso de los medios institucionales de la UAEMéx.",
+        plataforma: "Microsoft Forms",
+        enlace: "https://forms.cloud.microsoft/r/VbeWDqsnwA"
     },
     {
-        id: "act_2",
-        titulo: "Act. 2: Firmas en listas versión 4",
-        fecha: "hasta el 27 de noviembre",
-        descripcion: "Convoque a sus tutorados a firmar las listas. Meta: mínimo 10 atenciones.",
-        pasos: [
-            {
-                id: "p2_1",
-                texto: "Descargue el formato oficial de la lista.",
-                hecho: false,
-                micros: [],
-                links: ["https://alumnouaemex-my.sharepoint.com/:w:/g/personal/tutoria_fi_uaemex_mx/cQqoqZM_4_5QQ7574xhRUbDIEgUDwCIMvuTW1NubcqqB2m67tg"]
-            },
-            {
-                id: "p2_2",
-                texto: "Imprima el formato 11 veces (una por cada actividad).",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p2_3",
-                texto: "Llene los datos del encabezado en cada hoja.",
-                hecho: false,
-                nota: "<strong>Instrucciones para el encabezado:</strong><br>• <b>Nombre del tutor(a):</b> Escriba su nombre completo.<br>• <b>Número de factor PROED:</b> Escriba solo los tres primeros números (ej. 1.4.1 o 1.4.2).<br>• <b>Fecha:</b> Escriba 'Noviembre 2026' o '2026B'.<br>• <b>Duración en minutos:</b> Anote '60'.<br>• <b>Actividad PROED:</b> Escriba el último número del código (1, 2, 3 o 4).",
-                micros: []
-            },
-            {
-                id: "p2_4",
-                texto: "Anote la Descripción PROED en cada hoja (sin escribir el código, solo el texto).",
-                hecho: false,
-                micros: [],
-                descripciones: [
-                    { codigo: "1.4.1.2", texto: "Participación en la Jornada de Tutoría 2026B y actividades propuestas para fortalecer la organización del tiempo y el aprendizaje." },
-                    { codigo: "1.4.1.3", texto: "Consultar el planificador académico y utilízalo para reflexionar sobre tus hábitos de estudio: https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.1.4", texto: "Contestar el formulario de evidencia de tutoría académica, relacionado con la visualización de videos e infografías: https://forms.gle/aebuLf11KH5TK3Sa7" },
-                    { codigo: "1.4.2.1", texto: "Consultar el planificador académico y revisar tu organización del tiempo: https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.2.2", texto: "Elegir alguna conferencia de la Jornada de Tutoría 2026B que contribuya a fortalecer tus habilidades de empleabilidad." },
-                    { codigo: "1.4.3.1", texto: "Responder los cuestionarios relacionados con estilo de aprendizaje y actitud ante el cambio." },
-                    { codigo: "1.4.3.2", texto: "Consultar el planificador académico y revisa tu propuesta de inscripción https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.3.3", texto: "Consultar el planificador académico y revisa tu propuesta de inscripción https://planificador-academico-fi-coordinac-amber.vercel.app/administrador" },
-                    { codigo: "1.4.4.1", texto: "Revisar la condición académica: https://coordinaciontutoriaacademicafi.github.io/Consulta_Condicion_Academica_FIUAEMex/" },
-                    { codigo: "1.4.4.2", texto: "Participar en la Jornada de Tutoría 2026B o realizar alguna de las actividades propuestas para conocer la normatividad universitaria." },
-                    { codigo: "1.4.4.3", texto: "Participar en la Jornada de Tutoría 2026B o realizar alguna de las actividades propuestas para conocer áreas de apoyo institucional." }
-                ]
-            },
-            {
-                id: "p2_5",
-                texto: "Recaude las firmas autógrafas de las personas tutoradas (con datos completos).",
-                hecho: false,
-                nota: "<strong>⚠️ Regla de validación:</strong> Las listas de las actividades <b>1.4.2.1, 1.4.2.2, 1.4.3.1, 1.4.3.2 y 1.4.3.3</b> deben tener un mínimo de <b>10 registros</b>. De lo contrario, no se podrán validar para el puntaje PROED.",
-                micros: []
-            },
-            {
-                id: "p2_6",
-                texto: "Lleve las listas a sellar a la Coordinación de Tutoría.",
-                hecho: false,
-                nota: "Las listas deben llevar el sello oficial de la Coordinación. Pueden pasar en un horario de <b>9:00 a 12:00 hrs, de lunes a viernes</b>.<br><br>Nota: El único formato válido será el de la versión 4.",
-                micros: []
-            }
-        ]
-    },
-    {
-        id: "act_3",
-        titulo: "Act. 3: Guardar las listas en OneDrive",
-        fecha: "hasta el 11 de diciembre",
-        descripcion: "Suba las listas firmadas, selladas y escaneadas en formato PDF a su carpeta en la nube.",
-        pasos: [
-            {
-                id: "p3_1",
-                texto: "Escanee las listas que ya cuentan con las firmas y el sello de la Coordinación.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p3_2",
-                texto: "Asegúrese de que los archivos escaneados estén guardados en formato PDF.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p3_3",
-                texto: "Ingrese a OneDrive y busque su carpeta correspondiente.",
-                hecho: false,
-                micros: [
-                    { id: "m3_3_1", texto: "Localice la carpeta identificada con su programa educativo y nombre (ej. ICI Juan Pérez).", hecho: false }
-                ],
-                links: ["https://alumnouaemex-my.sharepoint.com/:f:/g/personal/tutoria_fi_uaemex_mx/IgAqHY2HRAxCSqJPNyL73deQAVCQlw50yAm8WsDJTB5UcvI?e=cvhfJk&xsdata=MDV8MDJ8fDFlOWQzMGRhMDhjYTQ2NjVkYzEzMDhkZjRhNGE2ZTlhfGE5ZTE3ZjllOTBiZTQxZDA4NGViNmE0OGViZTlmZWMwfDB8MHw2MzkzMTEzNTU2NTM1Nzc3NDd8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pSaU16Y3lObVl4TnpSbVpEUTRPR0U1WWprek56ZG1Nak0wTlRFNE5UQmtRSFJvY21WaFpDNTJNaTl0WlhOellXZGxjeTh4TnprMU5UTTROell6TXpBNXxmMmQ3MzAwNjQ0MDk0OGYwZGMxMzA4ZGY0YTRhNmU5YXwzZjhjMWY1NzViMTM0MzdkOGY1NzBkYzI3OTY5YzdhOA%3D%3D&sdata=aG1wbW1QZkpTM2NBUGtpdXl0ZFFJWWZLSWJCSGJNRzA0Z0FxTFNSYVZoaz0%3D&ovuser=a9e17f9e-90be-41d0-84eb-6a48ebe9fec0%2Ctutoria_fi%40uaemex.mx"]
-            },
-            {
-                id: "p3_4",
-                texto: "Suba los archivos PDF dentro de su carpeta correspondiente.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p3_5",
-                texto: "Nombre cada archivo subido con el código de la actividad.",
-                hecho: false,
-                nota: "<strong>Nomenclatura para mantener un orden:</strong> Escriba el nombre del archivo únicamente con los códigos ya establecidos (por ejemplo: <b>1.4.1.2.pdf</b>).",
-                micros: []
-            }
-        ]
-    },
-    {
-        id: "act_4",
-        titulo: "Act. 4: Difundir páginas web",
-        fecha: "Difusión continua",
-        descripcion: "Comparta los enlaces con alumnos y tutorados. Estrategia de apoyo colaborativo.",
-        pasos: [
-            {
-                id: "p4_1",
-                texto: "Copie y personalice el mensaje estándar para enviarlo por Teams o correo.",
-                hecho: false,
-                micros: [],
-                copiar: { 
-                    texto: "Copiar mensaje estándar", 
-                    contenido: "Asunto: Cierre del semestre 2026B: formularios y páginas web\n\nHola:\nSoy tu tutor / tutora / profesor / profesora. Estamos en el cierre del semestre 2026B y necesito tu apoyo con dos actividades breves.\n\nQué debes hacer\nDirectorio de Formularios de Tutoría\nIngresa y contesta los 9 formularios, así como las acciones que se indican.\nhttps://coordinaciontutoriaacademicafi.github.io/Formularios_Actividades_Tutoriales/\nCondición académica\nIngresa tu número de cuenta de siete dígitos, consulta tu condición y sigue las acciones que se te indican.\nhttps://coordinaciontutoriaacademicafi.github.io/Consulta_Condicion_Academica_FIUAEMex/\n\nEs importante que conozcas tu condición académica y en este momento puedas tomar decisiones que te ayuden a evitar complicaciones mayores. Especialmente en este cierre de semestre. Además la información que nos proporciones en los cuestionarios de tutoría, permitirá generar estrategias de apoyo académico cada vez más cercanas a las necesidades reales de ustedes como personas estudiantes de ingeniería. \n\nFecha límite: 4 de diciembre de 2026\n\nSi ya lo hiciste, gracias. Si tienes dudas o necesitas orientación, escríbeme por este mismo medio y con gusto te apoyo.\n\nSaludos,\n[Nombre del tutor o tutora]" 
-                }
-            },
-            {
-                id: "p4_2",
-                texto: "Envíe el mensaje a sus tutorados y alumnos de clase por los canales correspondientes.",
-                hecho: false,
-                micros: []
-            }
-        ]
-    },
-    {
-        id: "act_5",
-        titulo: "Act. 5: Seguimiento a tutorados (Formularios)",
-        fecha: "Cierre",
-        descripcion: "Verifique quiénes han respondido los formularios y envíe mensajes de seguimiento por Teams a quienes tengan pendientes.",
-        pasos: [
-            {
-                id: "p5_1",
-                texto: "Ingrese al directorio de Formularios de Tutoría.",
-                hecho: false,
-                links: ["https://coordinaciontutoriaacademicafi.github.io/Formularios_Actividades_Tutoriales/"],
-                micros: []
-            },
-            {
-                id: "p5_2",
-                texto: "Seleccione el botón «Acceso tutores / tutoras» e ingrese su RFC.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_3",
-                texto: "Utilice los filtros disponibles en la tabla (Han cumplido / No han contestado) para localizar a sus tutorados.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_4",
-                texto: "Identifique a las personas tutoradas que NO han llenado el total de formularios.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_5",
-                texto: "Presione el botón «Abrir chat personal de Teams» en esa página.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_6",
-                texto: "Regrese a la página y localice en la lista el mensaje de la persona tutorada a quien desea contactar.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_7",
-                texto: "Presione «Copiar mensaje» para copiarlo al portapapeles.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_8",
-                texto: "En Teams, busque a la persona tutorada por su nombre, abra su chat y pegue el mensaje. Envíelo.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p5_9",
-                texto: "Repita el procedimiento para cada persona tutorada con formularios pendientes.",
-                hecho: false,
-                nota: "<strong>Consideración final:</strong> Las personas tutoradas que respondieron los formularios pueden proporcionar su firma para las actividades: <b>1.4.1.2, 1.4.1.3, 1.4.2.1, 1.4.4.1, 1.4.4.2 y 1.4.4.3</b>.",
-                micros: []
-            }
-        ]
-    },
-    {
-        id: "act_6",
-        titulo: "Act. 6: Revisar firmas según Planificador",
-        fecha: "Cierre",
-        descripcion: "Identifique a las personas tutoradas que completaron el Planificador para solicitar sus firmas.",
-        pasos: [
-            {
-                id: "p6_1",
-                texto: "Ingrese al Planificador de Carga Académica.",
-                hecho: false,
-                links: ["https://planificador-academico-fi-coordinac-amber.vercel.app/tutor"],
-                micros: []
-            },
-            {
-                id: "p6_2",
-                texto: "Utilice su correo institucional como usuario.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p6_3",
-                texto: "Ingrese la contraseña: tutor123 (es la misma para todos los tutores).",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p6_4",
-                texto: "Consulte el registro de las personas tutoradas que completaron el planificador.",
-                hecho: false,
-                micros: []
-            },
-            {
-                id: "p6_5",
-                texto: "Identifique a las personas tutoradas que podrán firmar.",
-                hecho: false,
-                nota: "<strong>Consideración final:</strong> Las personas tutoradas que completaron el planificador pueden proporcionar su firma para las siguientes actividades: <b>1.4.1.3, 1.4.2.1, 1.4.3.1, 1.4.3.2, 1.4.3.3 y 1.4.4.3</b>.",
-                micros: []
-            },
-            {
-                id: "p6_6",
-                texto: "Copie y personalice el mensaje estándar para convocar a firmar.",
-                hecho: false,
-                micros: [],
-                copiar: { 
-                    texto: "Copiar mensaje de convocatoria a firmar", 
-                    contenido: "Asunto: Convocatoria para firmar listas de tutoría 2026B\n\nEstimado(a) [Nombre del tutorado(a)]:\n\nHola: Como parte del cierre del semestre 2026B, te informo que, al haber completado el Planificador de Carga Académica, tienes la oportunidad de firmar las listas de evidencia correspondientes a las siguientes actividades:\n\n• 1.4.1.3\n• 1.4.2.1\n• 1.4.3.1\n• 1.4.3.2\n• 1.4.3.3\n• 1.4.4.3\n\nPor favor, pasa a firmar tus formatos en [Lugar] en un horario de [Horario de atención]. \n\nSi tienes alguna duda o requiere mayor información, no dudes en contactarme por este mismo medio.\n\nAtentamente,\n[Nombre del tutor o tutora]" 
-                }
-            }
-        ]
-    },
-    {
-        id: "act_7",
-        titulo: "Act. 7: Enviar estrategias de estudio (IA)",
-        fecha: "Cierre",
-        descripcion: "Comparta estrategias y prompts para el cierre de semestre en favor del proceso académico.",
-        pasos: [
-            {
-                id: "p7_1",
-                texto: "Copie el mensaje de estrategias de estudio y prompts de IA.",
-                hecho: false,
-                micros: [],
-                copiar: { 
-                    texto: "Copiar mensaje de estrategias", 
-                    contenido: "¿Exámenes cerca? ¡Prepárate con estrategias inteligentes! Semestre 2026B.\n\nEstimado(a) Tutorado (a):\n\nEl semestre 2026B, está en su fase final. Es un momento clave para definir estrategias y organizar alternativas para evitar complicaciones académicas.\n\nPuedes consultar los horarios de mentorías y asesorías en el siguiente enlace:\n🔗 https://coordinaciontutoriaacademicafi.github.io/Consulta_horarios_asesoria_mentoria/\n\n10 prompts para estudiar mejor con IA:\n\n1. Actúa como asesor académico. Ayúdame a organizar un plan de estudio de 7 días para preparar mis exámenes. Tengo que estudiar [materias y temas], dispongo de [horas] al día y mis fechas de examen son [fechas]. Prioriza los temas más difíciles e incluye descansos.\n\n2. Organiza una sesión de estudio con técnica Pomodoro para aprender [tema]. Divide el trabajo en bloques de concentración y descansos. Indica qué debo hacer en cada bloque y cómo comprobar si aprendí.\n\n3. Comprender un tema difícil. Explícame [tema] desde cero, como si fuera mi primera vez estudiándolo. Utiliza ejemplos sencillos, analogías y aplicaciones relacionadas con la ingeniería. Al final, hazme 5 preguntas para comprobar mi comprensión.\n\n4. Practicar para un examen. Actúa como profesor de [materia]. Elabora un examen de práctica con 10 preguntas de dificultad progresiva sobre [temas]. No muestres las respuestas hasta que haya contestado. Después, califica mis respuestas y explica mis errores.\n\n5. Detectar qué necesito reforzar. Voy a responder algunas preguntas sobre [tema]. Evalúa mis respuestas, identifica qué conceptos no domino y diseña ejercicios específicos para reforzar mis áreas de oportunidad.\n\n6. Fortalecer conocimientos de cálculo. Diseña una sesión de repaso sobre [límites, derivadas, integrales o ecuaciones diferenciales]. Comienza con los conceptos fundamentales, continúa con ejercicios de dificultad progresiva y termina con un examen breve. No muestres las respuestas hasta que intente resolverlos.\n\n7. Comprender el procedimiento matemático. Resuelve este problema de [materia] paso a paso. Justifica cada operación matemática, explica por qué se utiliza cada fórmula y señala los errores más comunes que podría cometer un estudiante: [pegar problema].\n\n8. Comprender fórmulas y ecuaciones. Explícame el significado físico y matemático de cada variable de esta fórmula: [escribir fórmula]. Indica sus unidades, condiciones de aplicación, despejes posibles y plantea tres problemas donde pueda utilizarla.\n\n9. Practicar programación. Actúa como instructor de programación. Ayúdame a fortalecer mis conocimientos de [Python, C, C++, Java u otro lenguaje]. Propón ejercicios de lógica y programación de dificultad progresiva. No me des el código completo; proporciona pistas y revisa mis soluciones.\n\n10. Aprender mediante preguntas y respuestas. Conviértete en mi tutor de [materia]. Enséñame mediante preguntas guiadas: plantea un problema, espera mi respuesta, analiza mi razonamiento y ayúdame a descubrir cómo llegar a la solución. Aumenta gradualmente la dificultad.\n\n5 hacks para potenciar el cierre de semestre 2026B:\n\n1. Prioriza: Identifica las materias en riesgo y dedica más tiempo a las que requieren mayor atención.\n2. Estudia por bloques: Trabaja 40 minutos sin distracciones y descansa 10 minutos.\n3. Activa tu memoria: Cierra tus apuntes, explica lo aprendido y resuelve ejercicios sin consultar las respuestas.\n4. Aprende de tus errores: Repasa exámenes anteriores, identifica tus fallas y vuelve a resolver los ejercicios incorrectos.\n5. Duerme bien: Duerme de 7 a 9 horas, aliméntate adecuadamente y evita los desvelos antes de los exámenes." 
-                }
-            },
-            {
-                id: "p7_2",
-                texto: "Envíe el mensaje a cada una de las personas tutoradas para sensibilizarlos.",
-                hecho: false,
-                micros: []
-            }
-        ]
+        nombre: "Formulario 09",
+        titulo: 'Investigación de la FACICO "Violencia Comunitaria"',
+        descripcion: "Estudio sobre la percepción de violencia comunitaria (FACICO-UAEMéx).",
+        plataforma: "Google Forms",
+        enlace: "https://docs.google.com/forms/d/e/1FAIpQLSc_AlKw_U5JB9w28zhFLD6sNZ8kNkJ-hGuqs1HyRye9Kd7CUg/viewform"
     }
 ];
 
-let estado = JSON.parse(localStorage.getItem("tutor_progreso_2026B")) || {};
-let timeoutToast;
+const formularios = [...FORMULARIOS_PUBLICOS_ESTABLES, ...FORMULARIOS_PUBLICOS_ITINERANTES];
 
-document.addEventListener("DOMContentLoaded", () => {
-    renderizarTareas();
-    actualizarTodoElDOM();
-    verificarActualizaciones();
+const contenedorFormularios = document.getElementById("listaFormularios");
+formularios.forEach((formulario, idx) => {
+    const esItinerante = idx >= FORMULARIOS_PUBLICOS_ESTABLES.length;
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "formulario";
+    const contenido = document.createElement("div");
+    const numero = document.createElement("div");
+    numero.className = "numero";
+    numero.textContent = formulario.nombre;
+    const titulo = document.createElement("h3");
+    titulo.innerHTML = formulario.titulo + (esItinerante ? '<span class="tag-itinerante">ITINERANTE</span>' : '');
+    const descripcion = document.createElement("p");
+    descripcion.textContent = formulario.descripcion;
+    const plataforma = document.createElement("div");
+    plataforma.className = "plataforma";
+    plataforma.textContent = "Disponible en: " + formulario.plataforma;
+    contenido.append(numero, titulo, descripcion, plataforma);
+    const boton = document.createElement("a");
+    boton.className = "boton";
+    boton.href = formulario.enlace;
+    boton.target = "_blank";
+    boton.rel = "noopener noreferrer";
+    boton.textContent = "Abrir formulario ↗";
+    tarjeta.append(contenido, boton);
+    contenedorFormularios.appendChild(tarjeta);
+});
+</script>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — CAMBIA DEMO ↔ PRODUCCIÓN AQUÍ
+   ============================================================ */
+const MODO_DEMO = true;
+const CSV_TUTORES_URL = "REEMPLAZAR_POR_URL_RAW_DEL_CSV_EN_GITHUB";
+
+/* ============================================================
+   DATOS DE PRUEBA (sin número de cuenta; solo nombre)
+   ============================================================ */
+const DATOS_PRUEBA_CSV = `RFC tutor,correo tutor,nombre tutorado,Canales del Aprendizaje,Estilos de Aprendizaje,Inventario de Felder,Técnicas y Hábitos de Estudio,DASS 21,Escala AFA-R,Inventario de Autoeficacia Académica
+TUT-01,tutoria_fi@uaemex.mx,Juan Pérez López,Sí,Sí,Sí,Sí,Sí,Sí,Sí
+TUT-01,tutoria_fi@uaemex.mx,María García Ruiz,Sí,Sí,No,Sí,No,Sí,No
+TUT-01,tutoria_fi@uaemex.mx,Luis Hernández Soto,No,No,No,No,No,No,No
+TUT-02,tutoria_fi@uaemex.mx,Ana Martínez Cruz,Sí,Sí,Sí,Sí,Sí,Sí,Sí
+TUT-02,tutoria_fi@uaemex.mx,Pedro Ramírez Ortiz,No,No,No,No,No,No,No
+TUT-03,tutoria_fi@uaemex.mx,Diego Flores Maya,Sí,No,Sí,No,Sí,No,Sí
+TUT-03,tutoria_fi@uaemex.mx,Sofía Torres Vega,No,Sí,No,Sí,No,Sí,No`;
+
+/* ---------- Columnas del CSV ---------- */
+const COLUMNAS = {
+    rfc:    { alias: ["rfc_tutor", "rfc", "rfc_del_tutor", "codigo_tutor"] },
+    email:  { alias: ["correo_tutor", "email_tutor", "correo_del_tutor", "correo", "email", "correo_electronico"] },
+    nombre: { alias: ["nombre_tutorado", "nombre_del_tutorado", "nombre", "alumno", "nombre_alumno"] }
+};
+
+const FORMULARIOS_CSV_ESTABLES = [
+    { key: "canales_del_aprendizaje",              corto: "Canales",  completo: "Canales del Aprendizaje",
+      alias: ["canales_del_aprendizaje","canales_aprendizaje","canales"] },
+    { key: "estilos_de_aprendizaje",               corto: "Estilos",  completo: "Estilos de Aprendizaje",
+      alias: ["estilos_de_aprendizaje","estilos_aprendizaje","estilos"] },
+    { key: "inventario_de_felder",                 corto: "Felder",   completo: "Inventario de Felder",
+      alias: ["inventario_de_felder","inventario_felder","felder"] },
+    { key: "tecnicas_y_habitos_de_estudio",        corto: "Técnicas", completo: "Técnicas y Hábitos de Estudio",
+      alias: ["tecnicas_y_habitos_de_estudio","tecnicas_habitos_de_estudio","tecnicas_habitos_estudio","habitos"] },
+    { key: "dass_21",                              corto: "DASS 21",  completo: "DASS 21",
+      alias: ["dass_21","dass21","dass"] },
+    { key: "escala_afa_r",                         corto: "AFA-R",    completo: "Escala AFA-R",
+      alias: ["escala_afa_r","afa_r","afa"] },
+    { key: "inventario_de_autoeficacia_academica", corto: "Autoef.",  completo: "Inventario de Autoeficacia Académica",
+      alias: ["inventario_de_autoeficacia_academica","inventario_autoeficacia_academica","autoeficacia"] }
+];
+
+const FORMULARIOS_CSV_ITINERANTES = [
+    { key: "encuesta_sobre_medios_institucionales", corto: "Medios", completo: "Encuesta sobre Medios Institucionales",
+      alias: ["encuesta_sobre_medios_institucionales","encuesta_medios_institucionales","medios_institucionales","medios"] },
+    { key: "investigacion_facico_violencia_comunitaria", corto: "FACICO", completo: 'Investigación de la FACICO "Violencia Comunitaria"',
+      alias: ["investigacion_facico_violencia_comunitaria","investigacion_de_la_facico_violencia_comunitaria","facico_violencia_comunitaria","violencia_comunitaria","facico"] }
+];
+
+const FORMULARIOS_CSV = [...FORMULARIOS_CSV_ESTABLES];
+
+/* ---------- Utilidades ---------- */
+function normalizarTexto(txt) {
+    return (txt || "").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function normalizarHeader(h) {
+    return normalizarTexto(h).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+}
+function esCompletado(valor) {
+    const v = normalizarTexto(valor);
+    return ["si","x","1","completado","true","yes","ok","hecho","✓","√"].includes(v);
+}
+function parseCSV(texto) {
+    texto = texto.replace(/^\uFEFF/, "");
+    const primera = texto.split(/\r?\n/)[0] || "";
+    const sep = (primera.match(/;/g) || []).length > (primera.match(/,/g) || []).length ? ";" : ",";
+    const rows = []; let row = [], field = "", inQuotes = false;
+    for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (inQuotes) {
+            if (c === '"') { if (texto[i+1] === '"') { field += '"'; i++; } else inQuotes = false; }
+            else field += c;
+        } else {
+            if (c === '"') inQuotes = true;
+            else if (c === sep) { row.push(field); field = ""; }
+            else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+            else if (c !== "\r") field += c;
+        }
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(c => (c || "").trim() !== ""));
+}
+function encontrarIndice(headers, aliases) {
+    for (const a of aliases) { const idx = headers.indexOf(a); if (idx !== -1) return idx; }
+    return -1;
+}
+async function obtenerTextoCSV() {
+    if (MODO_DEMO) { await new Promise(r => setTimeout(r, 300)); return DATOS_PRUEBA_CSV; }
+    if (!CSV_TUTORES_URL.startsWith("https://")) throw new Error("Falta configurar la URL RAW del CSV de tutores.");
+    const resp = await fetch(CSV_TUTORES_URL, { cache: "no-store" });
+    if (!resp.ok) throw new Error("No fue posible leer el archivo de tutorados. Revise la URL y que el repositorio sea público.");
+    return await resp.text();
+}
+async function copiarAlPortapapeles(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; }
+    catch {
+        const ta = document.createElement("textarea");
+        ta.value = texto; ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); document.body.removeChild(ta); return true; }
+        catch { document.body.removeChild(ta); return false; }
+    }
+}
+
+/* ---------- Elementos ---------- */
+const viewPublico = document.getElementById("viewPublico");
+const viewLogin   = document.getElementById("viewLogin");
+const viewPanel   = document.getElementById("viewPanel");
+const btnAbrirAcceso  = document.getElementById("btnAbrirAcceso");
+const btnCancelarLogin = document.getElementById("btnCancelarLogin");
+const btnCerrarPanel   = document.getElementById("btnCerrarPanel");
+const formRFC          = document.getElementById("formRFC");
+const rfcInput         = document.getElementById("rfcTutor");
+const msgLogin         = document.getElementById("msgLogin");
+const btnConsultarRFC  = document.getElementById("btnConsultarRFC");
+const tutorInfo        = document.getElementById("tutorInfo");
+const tablaBody        = document.getElementById("tablaBody");
+const sinResultados    = document.getElementById("sinResultados");
+const filtroInfo       = document.getElementById("filtroInfo");
+const countCumplido    = document.getElementById("countCumplido");
+const countPendiente   = document.getElementById("countPendiente");
+const botonesFiltro    = document.querySelectorAll(".filtro");
+const demoBanner       = document.getElementById("demoBanner");
+const demoHint         = document.getElementById("demoHint");
+const informeSection   = document.getElementById("informeSection");
+const btnAbrirTeams    = document.getElementById("btnAbrirTeams");
+const msgInforme       = document.getElementById("msgInforme");
+const contenidoInforme = document.getElementById("contenidoInforme");
+
+if (MODO_DEMO) { demoBanner.hidden = false; demoHint.hidden = false; }
+
+/* ---------- Estado ---------- */
+let tutorados = [];
+let filtroActivo = null;
+let rfcActual = "";
+let correoTutor = "";
+
+/* ---------- Vistas ---------- */
+function mostrarVista(cual) {
+    viewPublico.hidden = cual !== "publico";
+    viewLogin.hidden   = cual !== "login";
+    viewPanel.hidden   = cual !== "panel";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function mostrarMsgLogin(texto, tipo) { msgLogin.className = "mensaje-tutor " + tipo; msgLogin.textContent = texto; }
+function ocultarMsgLogin() { msgLogin.className = "mensaje-tutor"; msgLogin.textContent = ""; }
+function mostrarMsgInforme(texto, tipo) { msgInforme.className = "mensaje-tutor " + tipo; msgInforme.textContent = texto; }
+function ocultarMsgInforme() { msgInforme.className = "mensaje-tutor"; msgInforme.textContent = ""; }
+
+btnAbrirAcceso.addEventListener("click", () => { ocultarMsgLogin(); formRFC.reset(); mostrarVista("login"); setTimeout(() => rfcInput.focus(), 80); });
+btnCancelarLogin.addEventListener("click", () => { ocultarMsgLogin(); mostrarVista("publico"); });
+btnCerrarPanel.addEventListener("click", () => {
+    tutorados = []; filtroActivo = null; rfcActual = ""; correoTutor = "";
+    actualizarEstadoFiltros(); mostrarVista("publico");
+});
+rfcInput.addEventListener("input", () => {
+    rfcInput.value = rfcInput.value.toUpperCase().replace(/\s+/g, "").slice(0, 13);
 });
 
-function guardarProgreso() {
-    localStorage.setItem("tutor_progreso_2026B", JSON.stringify(estado));
-    mostrarToast();
-}
+/* ---------- Login del tutor ---------- */
+formRFC.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    ocultarMsgLogin();
+    const rfc = rfcInput.value.trim().toUpperCase();
+    if (rfc.length < 3) { mostrarMsgLogin("Ingrese un RFC o código válido.", "error"); rfcInput.focus(); return; }
 
-function mostrarToast() {
-    const toast = document.getElementById("toast-guardado");
-    toast.classList.add("mostrar");
-    clearTimeout(timeoutToast);
-    timeoutToast = setTimeout(() => toast.classList.remove("mostrar"), 2500);
-}
+    btnConsultarRFC.disabled = true;
+    btnConsultarRFC.textContent = "Consultando…";
+    try {
+        const texto = await obtenerTextoCSV();
+        const filas = parseCSV(texto);
+        if (filas.length < 2) throw new Error("El archivo de datos está vacío.");
 
-function borrarProgreso() {
-    if (confirm("¿Está seguro de que desea borrar todos sus avances? Esta acción no se puede deshacer.")) {
-        localStorage.removeItem("tutor_progreso_2026B");
-        location.reload();
+        const headers = filas[0].map(normalizarHeader);
+        const idx = {
+            rfc:    encontrarIndice(headers, COLUMNAS.rfc.alias),
+            email:  encontrarIndice(headers, COLUMNAS.email.alias),
+            nombre: encontrarIndice(headers, COLUMNAS.nombre.alias)
+        };
+        if (idx.rfc === -1) throw new Error("Los datos no contienen una columna de RFC del tutor.");
+
+        const idxForms = {};
+        FORMULARIOS_CSV.forEach(f => { idxForms[f.key] = encontrarIndice(headers, f.alias); });
+
+        const encontrados = [];
+        let emailEncontrado = "";
+
+        for (let i = 1; i < filas.length; i++) {
+            const cols = filas[i];
+            const rfcFila = (cols[idx.rfc] || "").trim().toUpperCase();
+            if (rfcFila !== rfc) continue;
+            if (!emailEncontrado && idx.email !== -1) emailEncontrado = (cols[idx.email] || "").trim();
+
+            const reg = {
+                nombre: idx.nombre !== -1 ? (cols[idx.nombre] || "").trim() : ""
+            };
+            let completados = 0;
+            FORMULARIOS_CSV.forEach(f => {
+                const j = idxForms[f.key];
+                const hecho = j !== -1 && esCompletado(cols[j]);
+                reg[f.key] = hecho;
+                if (hecho) completados++;
+            });
+            reg.completados = completados;
+            encontrados.push(reg);
+        }
+
+        if (encontrados.length === 0) {
+            mostrarMsgLogin("No se encontraron tutorados asociados al RFC «" + rfc + "». Verifique el RFC.", "error");
+            return;
+        }
+
+        tutorados = encontrados;
+        rfcActual = rfc;
+        correoTutor = emailEncontrado;
+        filtroActivo = null;
+
+        tutorInfo.textContent = "RFC: " + rfc + " · " + encontrados.length + (encontrados.length === 1 ? " tutorado" : " tutorados") + (MODO_DEMO ? " · (modo demo)" : "");
+
+        actualizarContadores();
+        actualizarEstadoFiltros();
+        renderTabla();
+        renderInforme();
+        mostrarVista("panel");
+    } catch (err) {
+        mostrarMsgLogin(err.message || "Ocurrió un problema al consultar la información.", "error");
+    } finally {
+        btnConsultarRFC.disabled = false;
+        btnConsultarRFC.textContent = "Consultar avance";
     }
+});
+
+/* ---------- Contadores y filtros ---------- */
+function actualizarContadores() {
+    const total = tutorados.length;
+    const cumplidos = tutorados.filter(t => t.completados === FORMULARIOS_CSV.length).length;
+    countCumplido.textContent = cumplidos;
+    countPendiente.textContent = total - cumplidos;
+}
+function actualizarEstadoFiltros() {
+    botonesFiltro.forEach(btn => {
+        const esActivo = btn.dataset.filtro === filtroActivo;
+        btn.classList.toggle("activo", esActivo);
+        btn.setAttribute("aria-pressed", esActivo ? "true" : "false");
+    });
+    if (filtroActivo === "cumplido") filtroInfo.textContent = "Mostrando solo tutorados que han cumplido todos los formularios.";
+    else if (filtroActivo === "pendiente") filtroInfo.textContent = "Mostrando solo tutorados con al menos un formulario pendiente.";
+    else filtroInfo.textContent = "Mostrando todos los tutorados. Presione un filtro para ver solo una categoría; presiónelo de nuevo para ver todos.";
+}
+botonesFiltro.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const f = btn.dataset.filtro;
+        filtroActivo = (filtroActivo === f) ? null : f;
+        actualizarEstadoFiltros();
+        renderTabla();
+    });
+});
+
+/* ---------- Tabla (sin número de cuenta) ---------- */
+function renderTabla() {
+    tablaBody.replaceChildren();
+    sinResultados.hidden = true;
+    let lista = tutorados;
+    if (filtroActivo === "cumplido") lista = tutorados.filter(t => t.completados === FORMULARIOS_CSV.length);
+    if (filtroActivo === "pendiente") lista = tutorados.filter(t => t.completados < FORMULARIOS_CSV.length);
+    if (lista.length === 0) { sinResultados.hidden = false; return; }
+    lista = [...lista].sort((a, b) => a.completados - b.completados || (a.nombre || "").localeCompare(b.nombre || ""));
+    lista.forEach(t => {
+        const completo = t.completados === FORMULARIOS_CSV.length;
+        const tr = document.createElement("tr");
+        if (completo) tr.classList.add("completo");
+
+        const tdNombre = document.createElement("td");
+        tdNombre.setAttribute("data-label", "Nombre del tutorado");
+        tdNombre.className = "celda-nombre";
+        tdNombre.textContent = t.nombre || "Sin nombre";
+
+        const tdProg = document.createElement("td");
+        tdProg.setAttribute("data-label", "Progreso");
+        const prog = document.createElement("div");
+        prog.className = "prog";
+        const progTxt = document.createElement("span");
+        progTxt.className = "prog-txt" + (completo ? " completo" : "");
+        progTxt.textContent = t.completados + " / " + FORMULARIOS_CSV.length;
+        const barra = document.createElement("div");
+        barra.className = "barra";
+        const relleno = document.createElement("div");
+        relleno.className = "barra-relleno" + (completo ? " completo" : "");
+        relleno.style.width = (t.completados / FORMULARIOS_CSV.length * 100) + "%";
+        barra.appendChild(relleno);
+        prog.append(progTxt, barra);
+        tdProg.appendChild(prog);
+
+        const tdChips = document.createElement("td");
+        tdChips.setAttribute("data-label", "Formularios");
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        FORMULARIOS_CSV.forEach(f => {
+            const chip = document.createElement("span");
+            const hecho = t[f.key] === true;
+            const esItin = FORMULARIOS_CSV_ITINERANTES.some(x => x.key === f.key);
+            chip.className = "chip " + (hecho ? "hecho" : "pendiente") + (esItin ? " itinerante" : "");
+            chip.textContent = f.corto;
+            chip.title = f.completo + (hecho ? " — completado" : " — pendiente");
+            chips.appendChild(chip);
+        });
+        tdChips.appendChild(chips);
+
+        tr.append(tdNombre, tdProg, tdChips);
+        tablaBody.appendChild(tr);
+    });
 }
 
-function isActividadCompleta(act) {
-    if (!act.pasos || act.pasos.length === 0) return false;
-    return act.pasos.every(paso => estado[paso.id] === true);
+/* ---------- Mensajes y Teams ---------- */
+function urlBase() { return window.location.origin + window.location.pathname; }
+function tratamientoFormal(nombreCompleto) {
+    return (nombreCompleto || "").trim() || "estimado(a) estudiante";
+}
+function tratamientoFormal(nombreCompleto) {
+    return (nombreCompleto || "").trim() || "estimado(a) estudiante";
+}
+function generarMensajeTutorado(t, faltantes) {
+    const nombre = tratamientoFormal(t.nombre);
+    const itinerantes = FORMULARIOS_CSV_ITINERANTES.map(f => f.completo);
+
+    let msg = "Estimado(a) " + nombre + ":\n\n"
+        + "Te saluda tu tutor(a) académico(a) de la Facultad de Ingeniería de la UAEMéx. "
+        + "Te recuerdo amablemente que tiened pendientes los siguientes formularios de tutoría:\n\n"
+        + faltantes.map(f => "• " + f).join("\n") + "\n\n";
+
+    if (itinerantes.length > 0) {
+        msg += "Adicionalmente, te solicito completar los siguientes formularios que nos envían de Administración Central "
+            + "(no es necesario notificarlos; solo contéstalos):\n\n"
+            + itinerantes.map(f => "• " + f).join("\n") + "\n\n";
+    }
+
+    msg += "Puedes acceder a todos ellos desde el directorio de formularios: " + urlBase() + "\n\n"
+        + "Una vez concluidos los formularios, te agradeceré notificarme por este mismo medio.\n\n"
+        + "Saludos cordiales.";
+
+    return msg;
+}                                                     
+
+
+/* Resumen corto para pre-cargar en el chat personal de Teams (cabe en la URL) */
+function generarResumenParaTeams() {
+    const fecha = new Date().toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric" });
+    const pendientes = tutorados.filter(t => t.completados < FORMULARIOS_CSV.length);
+    return "📋 INFORME DE TUTORÍA — " + fecha + "\n"
+        + "RFC: " + rfcActual + "\n"
+        + "Tutorados con formularios pendientes: " + pendientes.length + " de " + tutorados.length + ".\n"
+        + "\n"
+        + "Los mensajes individuales para cada tutorado se encuentran disponibles en la página web del directorio de formularios, listos para copiar y pegar en cada chat de Teams.\n"
+        + "\n"
+        + "Página: " + urlBase();
 }
 
-/* Función auxiliar para obtener tooltips en las descripciones de Act 2 */
-function obtenerTooltipDescripcion(codigo) {
-    const planner = ["1.4.1.3", "1.4.2.1", "1.4.3.1", "1.4.3.2", "1.4.3.3", "1.4.4.3"];
-    const forms = ["1.4.1.2", "1.4.1.3", "1.4.2.1", "1.4.4.1", "1.4.4.2", "1.4.4.3"];
-    let enP = planner.includes(codigo);
-    let enF = forms.includes(codigo);
-    if (enP && enF) return "Firma válida por Planificador y Formularios de tutoría.";
-    if (enP) return "Firma válida por Planificador.";
-    if (enF) return "Firma válida por Formularios de tutoría.";
-    return "";
-}
+function renderInforme() {
+    contenidoInforme.replaceChildren();
+    ocultarMsgInforme();
+    const pendientes = tutorados.filter(t => t.completados < FORMULARIOS_CSV.length);
 
-function renderizarTareas() {
-    const contenedor = document.getElementById("contenedorTareas");
-    contenedor.innerHTML = "";
+    // Actualizar el enlace del botón de Teams
+    if (correoTutor) {
+        const resumen = generarResumenParaTeams();
+        btnAbrirTeams.href = "https://teams.microsoft.com/l/chat/0/0"
+            + "?users=" + encodeURIComponent(correoTutor)
+            + "&message=" + encodeURIComponent(resumen);
+        btnAbrirTeams.hidden = false;
+    } else {
+        btnAbrirTeams.hidden = true;
+    }
 
-    actividades.forEach(act => {
+    if (pendientes.length === 0) {
+        informeSection.querySelector(".informe-acciones").hidden = true;
+        informeSection.querySelector(".instrucciones-informe").hidden = true;
+        const ok = document.createElement("div");
+        ok.className = "aviso";
+        ok.innerHTML = "🎉 <strong>¡Todos sus tutorados ya completaron los formularios!</strong> No hay mensajes pendientes por enviar.";
+        contenidoInforme.appendChild(ok);
+        return;
+    }
+
+    informeSection.querySelector(".informe-acciones").hidden = false;
+    informeSection.querySelector(".instrucciones-informe").hidden = false;
+
+    const tituloMensajes = document.createElement("h4");
+    tituloMensajes.className = "h4-informe";
+    tituloMensajes.textContent = "Mensajes individuales por tutorado (cópielos y envíelos por Teams):";
+    contenidoInforme.appendChild(tituloMensajes);
+
+    const lista = document.createElement("div");
+    lista.className = "lista-mensajes";
+
+    pendientes.sort((a, b) => a.completados - b.completados || (a.nombre || "").localeCompare(b.nombre || "")).forEach(t => {
+        const faltantes = FORMULARIOS_CSV.filter(f => !t[f.key]).map(f => f.completo);
+        const mensaje = generarMensajeTutorado(t, faltantes);
+
         const card = document.createElement("div");
-        card.className = "tarjeta-actividad";
-        card.id = "card_" + act.id;
+        card.className = "mensaje-card";
 
         const header = document.createElement("div");
-        header.className = "actividad-header";
-        header.onclick = () => toggleExpandir(act.id);
+        header.className = "mensaje-header";
+        const nombre = document.createElement("strong");
+        nombre.textContent = t.nombre || "Sin nombre";
+        const meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = "Progreso: " + t.completados + "/" + FORMULARIOS_CSV.length + " formularios";
+        header.append(nombre, meta);
 
-        const checkMaestro = document.createElement("div");
-        checkMaestro.className = "check-maestro";
-        checkMaestro.innerHTML = "✓";
+        const textoDiv = document.createElement("div");
+        textoDiv.className = "mensaje-texto";
+        textoDiv.textContent = mensaje;
 
-        const info = document.createElement("div");
-        info.className = "actividad-info";
-        info.innerHTML = `
-            <div class="actividad-titulo">${act.titulo} <span class="actividad-fecha">${act.fecha}</span></div>
-            <div class="actividad-desc">${act.descripcion}</div>
-        `;
-        const flecha = document.createElement("div");
-        flecha.className = "flecha-expandir";
-        flecha.innerHTML = "▼";
-
-        header.append(checkMaestro, info, flecha);
-
-        const contenido = document.createElement("div");
-        contenido.className = "actividad-contenido";
-        const listaPasos = document.createElement("div");
-        listaPasos.className = "lista-subpasos";
-
-        act.pasos.forEach(paso => {
-            const item = document.createElement("div");
-            item.className = "subpaso-item";
-            item.id = "card_" + paso.id;
-
-            const pHeader = document.createElement("div");
-            pHeader.className = "subpaso-header";
-            pHeader.onclick = (e) => {
-                if(e.target.closest('details') || e.target.closest('button') || e.target.closest('a') || e.target.closest('.tooltip-texto')) return; 
-                togglePasoPadre(act.id, paso.id);
-            };
-
-            const pCheck = document.createElement("div");
-            pCheck.className = "check-subpaso";
-            pCheck.innerHTML = "✓";
-
-            let textoHtml = paso.texto;
-            if (paso.tooltipTexto && paso.tooltip) {
-                textoHtml = textoHtml.replace(paso.tooltipTexto, `<span class="tooltip-texto" data-tooltip="${paso.tooltip}">${paso.tooltipTexto}</span>`);
-            }
-
-            const pTexto = document.createElement("div");
-            pTexto.className = "subpaso-texto";
-            pTexto.innerHTML = textoHtml;
-
-            pHeader.append(pCheck, pTexto);
-            item.appendChild(pHeader);
-
-            if (paso.nota) {
-                const nota = document.createElement("div");
-                nota.className = "nota-blanca";
-                nota.innerHTML = paso.nota;
-                item.appendChild(nota);
-            }
-
-            if (paso.links && paso.links.length > 0) {
-                const linksWrapper = document.createElement("div");
-                linksWrapper.className = "recurso-bloque";
-                paso.links.forEach(link => {
-                    const a = document.createElement("a");
-                    a.href = link;
-                    a.target = "_blank";
-                    a.style.display = "inline-block";
-                    a.style.color = "var(--verde-oscuro)";
-                    a.style.fontWeight = "bold";
-                    a.textContent = "🔗 Abrir enlace del sistema";
-                    linksWrapper.appendChild(a);
-                });
-                item.appendChild(linksWrapper);
-            }
-
-            if (paso.copiar) {
-                const copiarWrapper = document.createElement("div");
-                copiarWrapper.className = "recurso-bloque";
-                const btn = document.createElement("button");
-                btn.className = "btn-copiar";
-                btn.textContent = "📋 " + paso.copiar.texto;
-                btn.onclick = (e) => {
-                    e.stopPropagation();
-                    navigator.clipboard.writeText(paso.copiar.contenido).then(() => {
-                        btn.textContent = "✓ ¡Copiado!";
-                        btn.classList.add("copiado");
-                        setTimeout(() => { btn.textContent = "📋 " + paso.copiar.texto; btn.classList.remove("copiado"); }, 2500);
-                    });
-                };
-                copiarWrapper.appendChild(btn);
-                item.appendChild(copiarWrapper);
-            }
-
-            if (paso.descripciones) {
-                const descWrapper = document.createElement("div");
-                descWrapper.className = "recurso-bloque";
-                descWrapper.innerHTML = `<strong style="display:block; margin-bottom:10px;">Descripciones (haga clic para abrir y copiar):</strong>`;
-                paso.descripciones.forEach(d => {
-                    let tooltipHtml = "";
-                    if (act.id === "act_2") {
-                        const tt = obtenerTooltipDescripcion(d.codigo);
-                        if (tt) {
-                            tooltipHtml = `<span class="tooltip-texto tooltip-izq" data-tooltip="${tt}" style="font-size:12px;">❓ Firma</span>`;
-                        }
-                    }
-
-                    const details = document.createElement("details");
-                    details.className = "acordeon-desc";
-                    details.innerHTML = `
-                        <summary style="background: #f4f6f9; padding: 10px 12px; font-weight: bold; color: var(--verde-oscuro); cursor: pointer; display:flex; justify-content:space-between; align-items:center;">
-                            <span>Código: ${d.codigo}</span> ${tooltipHtml}
-                        </summary>
-                        <div style="padding: 12px; border-top: 1px solid #eee;">
-                            <div class="caja-copiar">${d.texto}</div>
-                            <button class="btn-copiar" onclick="event.stopPropagation(); navigator.clipboard.writeText('${d.texto.replace(/'/g, "\\'")}').then(() => { this.textContent='✓ ¡Copiado!'; this.classList.add('copiado'); setTimeout(()=>{this.textContent='📋 Copiar texto'; this.classList.remove('copiado');}, 2000); })">📋 Copiar texto</button>
-                        </div>
-                    `;
-                    descWrapper.appendChild(details);
-                });
-                item.appendChild(descWrapper);
-            }
-
-            if (paso.micros && paso.micros.length > 0) {
-                const details = document.createElement("details");
-                details.className = "micro-pasos";
-                details.innerHTML = `<summary>❓ Desplegar micro-pasos</summary>`;
-                const listaM = document.createElement("div");
-                listaM.className = "lista-micros";
-
-                paso.micros.forEach(m => {
-                    const mItem = document.createElement("div");
-                    mItem.className = "micro-item";
-                    mItem.id = "micro_" + m.id;
-                    mItem.onclick = (e) => {
-                        e.stopPropagation();
-                        toggleMicro(act.id, paso.id, m.id);
-                    };
-                    
-                    let mTexto = m.texto;
-                    if(m.tooltip) {
-                        mTexto = mTexto.replace(/(Perfil|ventana emergente|enlace)/i, `<span class="tooltip-texto" data-tooltip="${m.tooltip}">$1</span>`);
-                    }
-
-                    mItem.innerHTML = `
-                        <div class="check-micro" id="check-micro_${m.id}">✓</div>
-                        <div class="texto-micro">${mTexto}</div>
-                    `;
-                    listaM.appendChild(mItem);
-                });
-
-                details.appendChild(listaM);
-                item.appendChild(details);
-            }
-
-            listaPasos.appendChild(item);
-        });
-
-        contenido.appendChild(listaPasos);
-        
-        const msgEstado = document.createElement("div");
-        msgEstado.className = "msg-actividad-pendiente";
-        msgEstado.id = "msg-estado-" + act.id;
-        contenido.appendChild(msgEstado);
-
-        card.append(header, contenido);
-        contenedor.appendChild(card);
-    });
-}
-
-function actualizarTodoElDOM() {
-    actividades.forEach(act => {
-        act.pasos.forEach(paso => {
-            const pCard = document.getElementById("card_" + paso.id);
-            if (!pCard) return;
-            const pCheck = pCard.querySelector(".check-subpaso");
-            
-            if (estado[paso.id]) {
-                pCard.classList.add("hecho");
-                pCheck.innerHTML = "✓";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "boton-mini";
+        btn.textContent = "📋 Copiar mensaje";
+        btn.addEventListener("click", async () => {
+            const ok = await copiarAlPortapapeles(mensaje);
+            if (ok) {
+                btn.textContent = "✓ ¡Copiado!";
+                btn.classList.add("copiado");
+                mostrarMsgInforme("✓ Mensaje copiado al portapapeles. Péguelo en el chat de Teams del tutorado con Ctrl+V (Windows) o Cmd+V (Mac).", "exito");
+                setTimeout(() => { btn.textContent = "📋 Copiar mensaje"; btn.classList.remove("copiado"); }, 2500);
             } else {
-                pCard.classList.remove("hecho");
-                pCheck.innerHTML = "";
-            }
-
-            if (paso.micros) {
-                paso.micros.forEach(m => {
-                    const mItem = document.getElementById("micro_" + m.id);
-                    const mCheck = document.getElementById("check-micro_" + m.id);
-                    if (mItem && mCheck) {
-                        if (estado[m.id]) {
-                            mItem.classList.add("hecho");
-                            mCheck.innerHTML = "✓";
-                        } else {
-                            mItem.classList.remove("hecho");
-                            mCheck.innerHTML = "";
-                        }
-                    }
-                });
+                mostrarMsgInforme("No se pudo copiar automáticamente. Seleccione el texto y cópielo manualmente.", "error");
             }
         });
 
-        const aCard = document.getElementById("card_" + act.id);
-        const aCheck = aCard.querySelector(".check-maestro");
-        const msgEstado = document.getElementById("msg-estado-" + act.id);
-        const completo = isActividadCompleta(act);
-
-        if (completo) {
-            aCard.classList.add("completada");
-            aCheck.innerHTML = "✓";
-            msgEstado.className = "msg-actividad-completada";
-            msgEstado.innerHTML = "🎉 ¡Actividad completada! Gracias por su compromiso.";
-        } else {
-            aCard.classList.remove("completada");
-            aCheck.innerHTML = "";
-            msgEstado.className = "msg-actividad-pendiente";
-            msgEstado.innerHTML = "Faltan pasos por completar. Marque cada casilla a medida que los realice.";
-        }
+        card.append(header, textoDiv, btn);
+        lista.appendChild(card);
     });
 
-    actualizarProgresoGlobal();
+    contenidoInforme.appendChild(lista);
 }
 
-function actualizarProgresoGlobal() {
-    const total = actividades.length;
-    let completadas = 0;
-    actividades.forEach(act => { if (isActividadCompleta(act)) completadas++; });
-    
-    document.getElementById("txtProgreso").textContent = `${completadas} de ${total} completadas`;
-    
-    const porcentaje = total === 0 ? 0 : (completadas / total) * 100;
-    const barra = document.getElementById("barraRelleno");
-    barra.style.width = porcentaje + "%";
-    barra.style.background = (porcentaje === 100 && total > 0) ? "#0a9b3a" : "var(--verde)";
-}
-
-function toggleExpandir(id) {
-    const card = document.getElementById("card_" + id);
-    if (card) card.classList.toggle("expandida");
-}
-
-function togglePasoPadre(idAct, idPaso) {
-    const nuevoEstado = !estado[idPaso];
-    estado[idPaso] = nuevoEstado;
-
-    const act = actividades.find(a => a.id === idAct);
-    const paso = act.pasos.find(p => p.id === idPaso);
-    if (paso.micros) {
-        paso.micros.forEach(m => { estado[m.id] = nuevoEstado; });
-    }
-
-    guardarProgreso();
-    actualizarTodoElDOM();
-}
-
-function toggleMicro(idAct, idPaso, idMicro) {
-    const nuevoEstado = !estado[idMicro];
-    estado[idMicro] = nuevoEstado;
-
-    const act = actividades.find(a => a.id === idAct);
-    const paso = act.pasos.find(p => p.id === idPaso);
-    
-    let todosHechos = true;
-    if (paso.micros && paso.micros.length > 0) {
-        paso.micros.forEach(m => {
-            if (!estado[m.id]) todosHechos = false;
-        });
-    } else {
-        todosHechos = nuevoEstado;
-    }
-
-    estado[idPaso] = todosHechos;
-
-    guardarProgreso();
-    actualizarTodoElDOM();
-}
-
-function toggleTodo(expandir) {
-    document.querySelectorAll(".tarjeta-actividad").forEach(card => {
-        if (expandir) card.classList.add("expandida");
-        else card.classList.remove("expandida");
-    });
-}
-
-function generarReporte() {
-    let reporte = `📋 REPORTE DE AVANCE TUTORIAL - FI UAEMéx\n`;
-    reporte += `Fecha: ${new Date().toLocaleDateString('es-MX')}\n\n`;
-    
-    let pendientesCount = 0;
-    let textoPendientes = "";
-
-    actividades.forEach(act => {
-        if (!isActividadCompleta(act)) {
-            pendientesCount++;
-            textoPendientes += `📌 ${act.titulo}\n`;
-            act.pasos.forEach(paso => {
-                if (!estado[paso.id]) {
-                    textoPendientes += `   - ${paso.texto}\n`;
-                }
-            });
-            textoPendientes += `\n`;
-        }
-    });
-
-    if (pendientesCount === 0) {
-        reporte += `🎉 ¡Felicidades! Ha completado el 100% de las actividades.\n\n`;
-    } else {
-        reporte += `🔴 DETALLE DE ACTIVIDADES Y PASOS PENDIENTES:\n\n${textoPendientes}`;
-        reporte += `⚠️ NOTA IMPORTANTE: En esta página web, dentro de cada paso, encontrará botones para desplegar los "micro-pasos" (instrucciones detalladas) que le ayudarán a completarlos.\n\n`;
-    }
-
-    navigator.clipboard.writeText(reporte).then(() => {
-        const msgBox = document.getElementById("msgReporte");
-        msgBox.className = "mensaje-estado exito";
-        msgBox.innerHTML = "✓ Reporte copiado al portapapeles. Guárdelo en un documento seguro.";
-        setTimeout(() => { msgBox.className = "mensaje-estado"; msgBox.innerHTML = ""; }, 5000);
-    }).catch(() => {
-        alert("No se pudo copiar. Seleccione el texto manualmente.");
-    });
-}
-
-const MI_VERSION_ACTUAL = "1.0";
-
-function verificarActualizaciones() {
-    setInterval(async () => {
-        const horaActual = new Date().getHours();
-        if (horaActual >= 8 && horaActual < 16) {
-            try {
-                const respuesta = await fetch('version.txt?t=' + new Date().getTime());
-                if (!respuesta.ok) return; 
-                const versionDelServidor = await respuesta.text();
-                
-                if (versionDelServidor.trim() !== MI_VERSION_ACTUAL) {
-                    mostrarAvisoActualizacion();
-                }
-            } catch (error) {
-                // Silencioso si no hay version.txt
-            }
-        }
-    }, 7200000); 
-}
-
-function mostrarAvisoActualizacion() {
-    if (document.getElementById("aviso-actualizacion")) return;
-    const banner = document.createElement("div");
-    banner.id = "aviso-actualizacion";
-    banner.innerHTML = `
-        <div>⚠️ Se han agregado nuevas actividades.</div>
-        <div style="font-size: 12px; font-weight: normal;">Antes de recargar, asegúrese de haber copiado su reporte, ya que las casillas se reiniciarán.</div>
-        <button onclick="window.location.reload()">🔄 Recargar página ahora</button>
-    `;
-    document.body.appendChild(banner);
-}
+/* ---------- Botón Teams: es un <a>, no usa window.open() → no lo bloquea el navegador ---------- */
+btnAbrirTeams.addEventListener("click", async () => {
+    // Se conserva el comportamiento nativo del enlace (abre Teams en nueva pestaña)
+    // Solo mostramos un mensaje informativo.
+    mostrarMsgInforme("Se abrirá su chat personal de Microsoft Teams en una nueva pestaña. Si no se abre automáticamente, verifique que esté sesión iniciada con su cuenta institucional.", "info");
+});
 </script>
+
 </body>
 </html>
